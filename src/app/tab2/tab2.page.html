@@ -13,5 +13,12 @@
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-list [inset]="true" >
+    <ion-item *ngFor="let receipt of receipts" [button]="true" detail="true" href="tab2/tab2/id="+{{receipt.id}}>
+      <ion-avatar aria-hidden="true" slot="start">
+        <img alt="{{receipt.title}}" src="{{receipt.data.image_filenames[0]}}" />
+      </ion-avatar>
+      <ion-label>{{receipt.data.title}}</ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>
