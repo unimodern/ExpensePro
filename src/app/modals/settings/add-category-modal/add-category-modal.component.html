@@ -1,0 +1,23 @@
+<!-- edit-category-modal.component.html -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Add Category</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item>
+    <ion-input [(ngModel)]="category_name" label="Category" labelPlacement="stacked" name="category_name" type="text"
+      required></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-toggle label="Default" [(ngModel)]="is_default" >Default?
+    </ion-toggle>
+  </ion-item>
+  <!-- Add more fields for editing other category details -->
+
+  <ion-button expand="full" (click)="saveChanges()">Save</ion-button>
+</ion-content>

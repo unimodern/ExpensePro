@@ -1,0 +1,113 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Back</ion-button>
+    </ion-buttons>
+    <ion-title>{{receipt.title}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="edit()">Edit</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-card>
+    <!-- Receipt Title -->
+    <ion-card-header>
+      <ion-card-title>{{ receipt.title }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <!-- Receipt Amount -->
+      <ion-item>
+        <ion-label>Amount:</ion-label>
+        <ion-text>{{ receipt.amount_str }}</ion-text>
+      </ion-item>
+
+      <!-- Tax Amount -->
+      <!-- <ion-item>
+        <ion-label>Tax Amount:</ion-label>
+        <ion-text>{{ receipt.tax_amount | currency }}</ion-text>
+      </ion-item> -->
+
+      <!-- Date -->
+      <ion-item>
+        <ion-label>Date:</ion-label>
+        <ion-text>{{ receipt.date_str}}</ion-text>
+      </ion-item>
+
+      <!-- Category -->
+      <ion-item>
+        <ion-label>Category:</ion-label>
+        <ion-text>{{ receipt.category_name }}</ion-text>
+      </ion-item>
+
+      <!-- Occasion -->
+      <ion-item>
+        <ion-label>Occasion:</ion-label>
+        <ion-text>{{ receipt.occasion_name }}</ion-text>
+      </ion-item>
+
+      <!-- Location -->
+      <!-- <ion-item>
+        <ion-label>Location:</ion-label>
+        <ion-text>{{ receipt.location }}</ion-text>
+      </ion-item> -->
+
+      <!-- Currency -->
+      <!-- <ion-item>
+        <ion-label>Currency:</ion-label>
+        <ion-text>{{ receipt.currency }}</ion-text>
+      </ion-item> -->
+
+      <!-- Vendor Name -->
+      <!-- <ion-item>
+        <ion-label>Vendor Name:</ion-label>
+        <ion-text>{{ receipt.vendor_name }}</ion-text>
+      </ion-item> -->
+
+      <!-- Payment Type -->
+      <ion-item>
+        <ion-label>Payment Type:</ion-label>
+        <ion-text>{{ receipt.payment_type_name }}</ion-text>
+      </ion-item>
+
+
+      <!-- Tax Rate -->
+      <!-- <ion-item>
+        <ion-label>Tax Rate:</ion-label>
+        <ion-text>{{ receipt.tax_rate }}%</ion-text>
+      </ion-item> -->
+
+      <!-- Payment Status -->
+      <!-- <ion-item>
+        <ion-label>Status:</ion-label>
+        <ion-text>{{ receipt.status }}</ion-text>
+      </ion-item> -->
+
+
+
+      <!-- Description -->
+      <ion-item>
+        <ion-label>Description:</ion-label>
+        <ion-text>{{ receipt.description }}</ion-text>
+      </ion-item>
+
+      <!-- Tags -->
+      <!-- <ion-item>
+        <ion-label>Tags:</ion-label>
+        <ion-chip *ngFor="let tag of receipt.tags">{{ tag }}</ion-chip>
+      </ion-item> -->
+
+      <!-- Images -->
+      <ion-item *ngIf="receipt.image_filenames.length > 0">
+        <ion-label>Images:</ion-label>
+        <ion-row>
+          <ion-col *ngFor="let image of receipt.image_filenames">
+            <ion-img [src]="image" alt="Receipt Image"></ion-img>
+          </ion-col>
+        </ion-row>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

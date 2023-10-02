@@ -1,0 +1,24 @@
+<!-- category-total-table.component.html -->
+
+<!-- Mat-Table -->
+<mat-table [dataSource]="data" matSort>
+
+  <!-- Date Column -->
+  <ng-container matColumnDef="category">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Category</mat-header-cell>
+    <mat-cell *matCellDef="let row">{{ row.label }}</mat-cell>
+  </ng-container>
+
+  <!-- Amount Column -->
+  <ng-container matColumnDef="total">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Total</mat-header-cell>
+    <mat-cell *matCellDef="let row">{{ row.value | currency: "USD"}}</mat-cell>
+  </ng-container>
+
+  <!-- Add more columns as needed -->
+
+  <!-- Set up mat-header-row and mat-row with the defined columns -->
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+</mat-table>

@@ -1,0 +1,95 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+    <ion-title>Edit Receipt</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="confirm()">Save</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-input [(ngModel)]="receipt.title" label="Title" labelPlacement="stacked" name="title" type="text"
+      required></ion-input>
+  </ion-item>
+  <input type="hidden" name="receipt_id" value="{{receipt.receipt_id}}">
+  <ion-item>
+    <ion-input [(ngModel)]="receipt.amount" label="Amount" labelPlacement="stacked" name="amount" type="text"
+      required></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Date</ion-label>
+    <ion-datetime [(ngModel)]="receipt.date" name="date" display-format="MMM DD, YYYY" required></ion-datetime>
+  </ion-item>
+
+  <!-- Add other form fields here for expenditure type, transaction type, etc. -->
+
+  <ion-item>
+    <ion-textarea [(ngModel)]="receipt.description" labelPlacement="stacked" label="Description"
+      name="description"></ion-textarea>
+  </ion-item>
+
+  <ion-item>
+    <ion-select [(ngModel)]="receipt.category_id" labelPlacement="stacked" label="Category" name="category_id" value="1">
+      <ion-select-option *ngFor="let category of categories" [value]="category.category_id">{{ category.category_name }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-select [(ngModel)]="receipt.occasion_id" labelPlacement="stacked" label="Occasion" name="occasion_id" value="1">
+      <ion-select-option *ngFor="let occasion of occasions" [value]="occasion.occasion_id">{{ occasion.occasion_name }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-select [(ngModel)]="receipt.category_id" labelPlacement="stacked" label="Payment Type" name="category_id" value="1">
+      <ion-select-option *ngFor="let paymentType of paymentTypes" [value]="paymentType.payment_type_id">{{ paymentType.payment_type_name }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-list>
+    <ion-item *ngFor="let image of receipt.image_filenames">
+      <ion-thumbnail slot="start">
+        <img [src]="image" alt="Thumbnail">
+      </ion-thumbnail>
+    </ion-item>
+  </ion-list>
+
+<!-- 
+
+  <ion-item>
+    <ion-select labelPlacement="stacked" label="Payment By" name="payment_type_id">
+      <ion-select-option *ngFor="let payment_type of paymentTypes" [value]="payment_type.payment_type_id">{{ payment_type.payment_type_name }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-select labelPlacement="stacked" label="Occasion" name="occasion_id">
+      <ion-select-option *ngFor="let occasion of occasions" [value]="occasion.occasion_id">{{ occasion.occasion_name }}</ion-select-option>
+    </ion-select>
+  </ion-item> -->
+<!-- 
+  <ion-item>
+    <ion-toggle label="Advanced" [(ngModel)]="showAdvancedFields" (ionChange)="toggleAdvancedFields()">Advanced?
+    </ion-toggle>
+  </ion-item> -->
+
+  <ion-fab vertical="top" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="addPhotoToGallery()">
+      <ion-icon name="camera"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngFor="let photo of this.receipt.image_filenames; index as position">
+        <ion-img [src]="photo"></ion-img>
+        <ion-button (click)="deleteImg(photo)" size="small" color="danger" class="delete-btn"><ion-icon name="trash-outline"></ion-icon></ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

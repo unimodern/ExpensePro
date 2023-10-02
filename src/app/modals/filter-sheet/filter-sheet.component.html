@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Filter</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearFilters()">Clear</ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="applyFilters()">Apply</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item>
+    <ion-label>Start</ion-label>
+  <ion-datetime-button datetime="datetime_start_date"></ion-datetime-button>
+  </ion-item>
+  <ion-item>
+    <ion-label>End</ion-label>
+  <ion-datetime-button datetime="datetime_end_date"></ion-datetime-button>
+  </ion-item>
+
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime id="datetime_start_date" [(ngModel)]="mainPage.start_date" [min]="minDate" [max]="maxDate"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime id="datetime_end_date" [(ngModel)]="mainPage.end_date" [min]="minDate" [max]="maxDate"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+
+  <!-- Categories -->
+  <ion-item>
+    <ion-select label="Categories" multiple="true" [(ngModel)]="mainPage.selectedCategories">
+      <ion-select-option *ngFor="let category of mainPage.categories" [value]="category.category_id">{{ category.category_name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+
+  <!-- Occasions -->
+  <ion-item>
+    <ion-select label="Occasions" multiple="true" [(ngModel)]="mainPage.selectedOccasions">
+      <ion-select-option *ngFor="let occasion of mainPage.occasions" [value]="occasion.occasion_id">{{ occasion.occasion_name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+
+  <!-- Payment Types -->
+  <ion-item>
+    <ion-select label="Payment Types" multiple="true" [(ngModel)]="mainPage.selectedPaymentTypes">
+      <ion-select-option *ngFor="let payment_type of mainPage.payment_types" [value]="payment_type.payment_type_id">{{ payment_type.payment_type_name }}
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+
+</ion-content>

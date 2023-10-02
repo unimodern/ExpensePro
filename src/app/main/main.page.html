@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      Receipt list
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openCreateReceiptModal()">
+        <ion-icon slot="icon-only" name="add"></ion-icon>
+      </ion-button>
+      <ion-button (click)="chart()">
+        <ion-icon slot="icon-only" name="pie-chart-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="{{this.filtered ? 'solid':'default'}}" (click)="openFilterSheet()">
+        <ion-icon slot="icon-only" name="filter-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="export()">
+        <ion-icon slot="icon-only" name="download-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="openSettingsModal()">
+        <ion-icon slot="icon-only" name="cog-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div id="container">
+    <ion-list>
+      <ion-item-sliding *ngFor="let receipt of receipts">
+        <ion-item detail='true' (click)="openViewReceiptModal(receipt)">
+          <ion-avatar slot="start">
+            <img [src]="receipt!.image_filenames[0]" alt="{{receipt!.title}}">
+          </ion-avatar>
+          <ion-label>{{receipt.title}} - {{receipt.amount | currency: "USD"}}</ion-label>
+          <ion-chip >{{receipt.category_name}}</ion-chip>
+          <!-- <ion-chip >{{receipt.occasion_name}}</ion-chip>
+          <ion-chip >{{receipt.payment_type_name}}</ion-chip> -->
+        </ion-item>
+        <ion-item-options slot="start">
+          <ion-item-option color="success">View</ion-item-option>
+        </ion-item-options>
+        <ion-item-options>
+          <ion-item-option (click)="openUpdateReceiptModal(receipt)" color="success">Edit</ion-item-option>
+          <ion-item-option (click)="deleteReceipt(receipt.receipt_id)" color="danger">Delete</ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+  </div>
+</ion-content>

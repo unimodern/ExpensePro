@@ -1,0 +1,35 @@
+<!-- edit-payment_type-modal.component.html -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Edit Payment Type</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">Close</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-item>
+    <ion-input [(ngModel)]="editedPaymentType.payment_type_name" label="Name" labelPlacement="stacked" name="payment_type_name" type="text"
+      required></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input [(ngModel)]="editedPaymentType.card_last_digits" label="Last Digits" labelPlacement="stacked" name="card_last_digits" type="text"
+      required></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input [(ngModel)]="editedPaymentType.cardholder_name" label="Cardholder" labelPlacement="stacked" name="cardholder_name" type="text"
+      required></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input [(ngModel)]="editedPaymentType.bank_name" label="Bank" labelPlacement="stacked" name="bank_name" type="text"
+      required></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-toggle label="Default" [(ngModel)]="editedPaymentType.is_default" >Default?
+    </ion-toggle>
+  </ion-item>
+  <!-- Add more fields for editing other payment_type details -->
+
+  <ion-button expand="full" (click)="saveChanges()">Save</ion-button>
+</ion-content>

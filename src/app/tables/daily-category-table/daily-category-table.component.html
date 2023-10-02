@@ -1,0 +1,14 @@
+<mat-table [dataSource]="data">
+
+  <!-- Define columns -->
+  <ng-container *ngFor="let column of displayedColumns; let i = index" [matColumnDef]="column">
+    <mat-header-cell *matHeaderCellDef>{{ column }}</mat-header-cell>
+    <mat-cell *matCellDef="let element">{{ element[column] }}</mat-cell>
+  </ng-container>
+
+  <!-- Header row -->
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+  <!-- Row definitions -->
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+</mat-table>

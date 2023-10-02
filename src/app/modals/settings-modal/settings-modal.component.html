@@ -1,0 +1,78 @@
+<!-- Modal Content -->
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Options</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Categories -->
+  <ion-card>
+    <ion-card-header>
+      Categories
+    </ion-card-header>
+    <ion-card-content>
+      <!-- List of current categories -->
+      <ion-list>
+        <ion-item *ngFor="let category of mainPage.categories">
+          {{ category.category_name }}
+          <!-- Set as default button -->
+          <ion-button slot="end" (click)="setDefaultCategory(category)" color="{{category.is_default ? 'medium':'light'}}" size="small">DEFAULT</ion-button>
+          <!-- Edit button -->
+          <ion-button slot="end" (click)="editCategory(category)">Edit</ion-button>
+          <!-- Delete button -->
+          <ion-button slot="end" color="danger" [disabled]="category.is_default ? 'true':'false'" (click)="deleteCategory(category)">Delete</ion-button>
+        </ion-item>
+      </ion-list>
+      <!-- Add new category button -->
+      <ion-button expand="full" (click)="addCategory()">Add New Category</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Occasions -->
+  <ion-card>
+    <ion-card-header>
+      Occasions
+    </ion-card-header>
+    <ion-card-content>
+      <!-- List of current occasions -->
+      <ion-list>
+        <ion-item *ngFor="let occasion of mainPage.occasions">
+          {{ occasion.occasion_name }}
+          <!-- Set as default button -->
+          <ion-button slot="end" (click)="setDefaultOccasion(occasion)" color="{{occasion.is_default ? 'medium':'light'}}" size="small">DEFAULT</ion-button>
+          <!-- Edit button -->
+          <ion-button slot="end" (click)="editOccasion(occasion)">Edit</ion-button>
+          <!-- Delete button -->
+          <ion-button slot="end" color="danger" [disabled]="occasion.is_default ? 'true':'false'" (click)="deleteOccasion(occasion)">Delete</ion-button>
+        </ion-item>
+      </ion-list>
+      <!-- Add new occasion button -->
+      <ion-button expand="full" (click)="addOccasion()">Add New Occasion</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- PaymentTypes -->
+  <ion-card>
+    <ion-card-header>
+      PaymentTypes
+    </ion-card-header>
+    <ion-card-content>
+      <!-- List of current payment_types -->
+      <ion-list>
+        <ion-item *ngFor="let payment_type of mainPage.payment_types">
+          {{ payment_type.payment_type_name }}
+          <!-- Set as default button -->
+          <ion-button slot="end" (click)="setDefaultPaymentType(payment_type)" color="{{payment_type.is_default ? 'medium':'light'}}" size="small">DEFAULT</ion-button>
+          <!-- Edit button -->
+          <ion-button slot="end" (click)="editPaymentType(payment_type)">Edit</ion-button>
+          <!-- Delete button -->
+          <ion-button slot="end" color="danger" [disabled]="payment_type.is_default ? 'true':'false'" (click)="deletePaymentType(payment_type)">Delete</ion-button>
+        </ion-item>
+      </ion-list>
+      <!-- Add new payment_type button -->
+      <ion-button expand="full" (click)="addPaymentType()">Add New Payment Type</ion-button>
+    </ion-card-content>
+  </ion-card>
+  
+</ion-content>
