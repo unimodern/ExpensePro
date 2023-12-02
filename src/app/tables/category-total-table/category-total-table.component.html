@@ -1,17 +1,17 @@
 <!-- category-total-table.component.html -->
 
 <!-- Mat-Table -->
-<mat-table [dataSource]="data" matSort>
+<mat-table [dataSource]="data"  class="mat-elevation-z8">
 
   <!-- Date Column -->
   <ng-container matColumnDef="category">
-    <mat-header-cell *matHeaderCellDef mat-sort-header>Category</mat-header-cell>
+    <mat-header-cell *matHeaderCellDef>{{title}}</mat-header-cell>
     <mat-cell *matCellDef="let row">{{ row.label }}</mat-cell>
   </ng-container>
 
   <!-- Amount Column -->
   <ng-container matColumnDef="total">
-    <mat-header-cell *matHeaderCellDef mat-sort-header>Total</mat-header-cell>
+    <mat-header-cell *matHeaderCellDef>Total</mat-header-cell>
     <mat-cell *matCellDef="let row">{{ row.value | currency: "USD"}}</mat-cell>
   </ng-container>
 

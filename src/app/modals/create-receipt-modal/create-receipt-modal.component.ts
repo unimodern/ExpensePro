@@ -33,21 +33,21 @@ export class CreateReceiptModalComponent implements OnInit {
   ngOnInit(): void {
     console.log('categories:', this.categories);
     // Find the default category and set its category_id as the defaultCategoryId
-    const defaultCategory = this.categories.find(
+    const defaultCategory = this.categories?.find(
       (category) => category.is_default
     );
     if (defaultCategory) {
       this.defaultCategoryId = defaultCategory.category_id;
     }
     // Find the default occation and set its occation_id as the defaultOccationId
-    const defaultOccasion = this.occasions.find(
+    const defaultOccasion = this.occasions?.find(
       (occasion) => occasion.is_default
       );
       if (defaultOccasion) {
         this.defaultOccasionId = defaultOccasion.occasion_id;
       }
       // Find the default paymentType and set its paymentType_id as the defaultPaymentTypeId
-      const defaultPaymentType = this.paymentTypes.find(
+      const defaultPaymentType = this.paymentTypes?.find(
         (paymentType) => paymentType.is_default
       );
       if (defaultPaymentType) {

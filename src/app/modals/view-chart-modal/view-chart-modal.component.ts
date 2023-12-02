@@ -17,6 +17,7 @@ import {
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { CategoryTotalTableComponent } from 'src/app/tables/category-total-table/category-total-table.component';
 import { DailyCategoryTableComponent } from 'src/app/tables/daily-category-table/daily-category-table.component';
+import { MainPage } from 'src/app/main/main.page';
 
 Chart.register(...registerables);
 
@@ -46,15 +47,41 @@ Chart.register(...registerables);
   ],
 })
 export class ViewChartModalComponent implements OnInit {
-  @Input('receipts') receipts!: Receipt[];
+  @Input('mainPage') mainPage!: MainPage;  
   @ViewChild('chartCanvas')
   chartCanvas!: ElementRef;
+  @ViewChild('chartCanvasOccasion')
+  chartCanvasOccasion!: ElementRef;
+  @ViewChild('chartCanvasPaymentType')
+  chartCanvasPaymentType!: ElementRef;
   @ViewChild('chartCanvasDailyTrend')
   chartCanvasDailyTrend!: ElementRef;
   dataSource: any;
   dataSourceCategory: any;
+  dataSourceOccasion: any;
+  dataSourcePaymentType: any;
   displayedColumnsDailyCatagory: any;
   colors = [
+    '#3498db',
+    '#1abc9c',
+    '#27ae60',
+    '#8e44ad',
+    '#f39c12',
+    '#e74c3c',
+    '#2ecc71',
+    '#9b59b6',
+    '#2980b9',
+    '#556b2f',
+    '#ff6b81',
+    '#16a085',
+    '#34495e',
+    '#d4ac0d',
+    '#c0392b',
+    '#2ecc71',
+    '#8e44ad',
+    '#ff9f43',
+    '#2ecc71',
+    '#9b59b6',
     '#FF5733',
     '#33FF57',
     '#5733FF',
@@ -65,6 +92,16 @@ export class ViewChartModalComponent implements OnInit {
     '#4BE158',
     '#4B6DE1',
     '#E1A84B',
+    '#F05F3D',
+    '#30FF5D',
+    '#503FFD',
+    '#F03FFD',
+    '#30FFFD',
+    '#F0FF3D',
+    '#E04F4D',
+    '#40EF5D',
+    '#406FED',
+    '#E0AF4D',
   ];
 
   // Define the table columns
@@ -72,8 +109,10 @@ export class ViewChartModalComponent implements OnInit {
     'date',
     'title',
     'category_name',
+    'occasion_name',
+    'payment_type_name',
     'amount_str',
-    'actions', // You can add an actions column for edit/delete buttons, if needed
+    // 'actions', // You can add an actions column for edit/delete buttons, if needed
   ];
   dataSourceDailyCatagory: any;
 
@@ -87,7 +126,7 @@ export class ViewChartModalComponent implements OnInit {
   calculateCategoryTotal() {
     const categoryTotals: { [key: string]: number } = {};
 
-    for (const receipt of this.receipts) {
+    for (const receipt of this.mainPage.receipts) {
       const categoryName = receipt.category_name;
 
       if (categoryTotals[categoryName]) {
@@ -103,12 +142,51 @@ export class ViewChartModalComponent implements OnInit {
     };
   }
 
+  calculateOccasionTotal() {
+    const occasionTotals: { [key: string]: number } = {};
+
+    for (const receipt of this.mainPage.receipts) {
+      const occasionName = receipt.occasion_name;
+
+      if (occasionTotals[occasionName]) {
+        occasionTotals[occasionName] += receipt.amount;
+      } else {
+        occasionTotals[occasionName] = receipt.amount;
+      }
+    }
+
+    return {
+      labels: Object.keys(occasionTotals),
+      data: Object.values(occasionTotals),
+    };
+  }
+
+  calculatePaymentTypeTotal() {
+    const paymentTypeTotals: { [key: string]: number } = {};
+
+    for (const receipt of this.mainPage.receipts) {
+      const paymentTypeName = receipt.payment_type_name;
+
+      if (paymentTypeTotals[paymentTypeName]) {
+        paymentTypeTotals[paymentTypeName] += receipt.amount;
+      } else {
+        paymentTypeTotals[paymentTypeName] = receipt.amount;
+      }
+    }
+
+    return {
+      labels: Object.keys(paymentTypeTotals),
+      data: Object.values(paymentTypeTotals),
+    };
+  }
+
+
   calculateDailyCategoryTotals() {
     const dailyCategoryTotals: {
       [key: string]: { date: string; total: number }[];
     } = {};
 
-    for (const receipt of this.receipts) {
+    for (const receipt of this.mainPage.receipts) {
       const categoryName = receipt.category_name;
 
       var dateObject = new Date(receipt.date); // Or the date you'd like converted.
@@ -153,57 +231,99 @@ export class ViewChartModalComponent implements OnInit {
         ],
       },
     });
+    
+    const occasionData = this.calculateOccasionTotal();
+    const ctxOccasion = this.chartCanvasOccasion.nativeElement.getContext('2d');
+    const pieChartOccasion = new Chart(ctxOccasion, {
+      type: 'pie',
+      data: {
+        labels: occasionData.labels,
+        datasets: [
+          {
+            data: occasionData.data,
+            backgroundColor: this.colors,
+          },
+        ],
+      },
+    });
+
+    const paymentTypeData = this.calculatePaymentTypeTotal();
+    const ctxPaymentType = this.chartCanvasPaymentType.nativeElement.getContext('2d');
+    const pieChartPaymentType = new Chart(ctxPaymentType, {
+      type: 'pie',
+      data: {
+        labels: paymentTypeData.labels,
+        datasets: [
+          {
+            data: paymentTypeData.data,
+            backgroundColor: this.colors,
+          },
+        ],
+      },
+    });
 
     // Daily
     const uniqueDates = this.getUniqueDates();
     const dailyCategoryTotals = this.calculateDailyCategoryTotals();
     const ctx2 = this.chartCanvasDailyTrend.nativeElement.getContext('2d');
 
-    const lineChart = new Chart(ctx2, {
-      type: 'line',
-      data: {
-        labels: uniqueDates,
-        datasets: Object.keys(dailyCategoryTotals).map(
-          (categoryName, index) => {
-            return {
-              label: categoryName,
-              data: uniqueDates.map((date) => {
-                const entry = dailyCategoryTotals[categoryName].find(
-                  (item) => item.date === date
-                );
-                return entry ? entry.total : 0;
-              }),
-              borderColor: this.getCategoryColor(index), // You can implement getRandomColor() to generate random colors
-              fill: false,
-            };
-          }
-        ),
-      },
-      options: {
-        scales: {
-          x: {
-            type: 'time',
-            time: {
-              unit: 'day',
-              displayFormats: {
-                day: 'MMM D', // Customize date format
-              },
-            },
-          },
-          y: {
-            beginAtZero: true,
-          },
-        },
-      },
-    });
+    // const lineChart = new Chart(ctx2, {
+    //   type: 'line',
+    //   data: {
+    //     labels: uniqueDates,
+    //     datasets: Object.keys(dailyCategoryTotals).map(
+    //       (categoryName, index) => {
+    //         return {
+    //           label: categoryName,
+    //           data: uniqueDates.map((date) => {
+    //             const entry = dailyCategoryTotals[categoryName].find(
+    //               (item) => item.date.split('T')[0] === date
+    //             );
+    //             return entry ? entry.total : 0;
+    //           }),
+    //           borderColor: this.getCategoryColor(index), // You can implement getRandomColor() to generate random colors
+    //           fill: false,
+    //         };
+    //       }
+    //     ),
+    //   },
+    //   options: {
+    //     scales: {
+    //       x: {
+    //         type: 'time',
+    //         time: {
+    //           unit: 'day',
+    //           displayFormats: {
+    //             day: 'MMM D', // Customize date format
+    //           },
+    //         },
+    //       },
+    //       y: {
+    //         beginAtZero: true,
+    //       },
+    //     },
+    //   },
+    // });
 
     // mat table
     // Create a data source for the mat-table
-    this.dataSource = new MatTableDataSource<Receipt>(this.receipts);
+    this.dataSource = new MatTableDataSource<Receipt>(this.mainPage.receipts);
     this.dataSourceCategory = new MatTableDataSource(
       categoryData.data.map((value, index) => ({
         value,
         label: categoryData.labels[index],
+      }))
+    );
+    this.dataSourceOccasion = new MatTableDataSource(
+      occasionData.data.map((value, index) => ({
+        value,
+        label: occasionData.labels[index],
+      }))
+    );
+    this.dataSourcePaymentType = new MatTableDataSource(
+      paymentTypeData.data.map((value, index) => ({
+        value,
+        label: paymentTypeData.labels[index],
       }))
     );
 
@@ -246,14 +366,14 @@ export class ViewChartModalComponent implements OnInit {
   }
   // Function to sort receipts by date in descending order
   sortByDateDescending() {
-    this.dataSource.data = this.receipts.sort(
+    this.dataSource.data = this.mainPage.receipts.sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
     );
   }
   getUniqueDates() {
     const uniqueDates = new Set<string>();
 
-    for (const receipt of this.receipts) {
+    for (const receipt of this.mainPage.receipts) {
       // Convert receipt.date to a Date object
       var date = new Date(receipt.date); // Or the date you'd like converted.
       var isoDateTime = new Date(
@@ -263,7 +383,7 @@ export class ViewChartModalComponent implements OnInit {
       uniqueDates.add(isoDateTime.split('T')[0]);
     }
 
-    return Array.from(uniqueDates);
+    return Array.from(uniqueDates).sort();
   }
 
   cancel() {
@@ -277,5 +397,18 @@ export class ViewChartModalComponent implements OnInit {
     const index = category_id % this.colors.length;
 
     return this.colors[index];
+  }
+  async edit(receipt_id: number) {
+    const receipt = this.mainPage.receipts.filter(res => res.receipt_id == receipt_id)[0];
+    const edited_receipt = await this.mainPage.openUpdateReceiptModal(receipt);
+    this.mainPage.receipts = this.mainPage.receipts.map((receipt) => {
+      if (receipt.receipt_id === edited_receipt.receipt_id) {
+        // If the receipt_id matches the one you want to update, replace it with the updatedReceipt
+        return edited_receipt;
+      }
+      // Otherwise, return the original receipt
+      return receipt;
+    });
+    this.dataSource = new MatTableDataSource<Receipt>(this.mainPage.receipts);
   }
 }

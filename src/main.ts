@@ -19,9 +19,7 @@ import { defineCustomElements as pwaElements } from '@ionic/pwa-elements/loader'
 import { Capacitor } from '@capacitor/core';
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { ReceiptDefaultQueryRepository } from './app/repositories /receipt.default.query.repository';
 import { InitializeAppService } from './app/services/initialize.app.service';
-import { MigrationService } from './app/services/migrations.service';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { SettingRepository } from './app/repositories /setting.repository';
 import { provideAnimations } from '@angular/platform-browser/animations';
@@ -43,7 +41,6 @@ bootstrapApplication(AppComponent, {
     ReceiptRepository,
     SettingRepository,
     SQLiteService,
-    ReceiptDefaultQueryRepository,
     InitializeAppService,
     DatePipe,
     CurrencyPipe,
@@ -53,7 +50,6 @@ bootstrapApplication(AppComponent, {
         deps: [InitializeAppService],
         multi: true
     },
-    MigrationService,
     importProvidersFrom(IonicModule.forRoot({})),
     importProvidersFrom(IonicStorageModule.forRoot({
         name: '__expprodb',

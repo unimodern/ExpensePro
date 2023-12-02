@@ -1,5 +1,4 @@
 
-import { MigrationService } from './migrations.service';
 import { SQLiteService } from './sqlite.service';
 
 import { Injectable } from '@angular/core';
@@ -10,7 +9,7 @@ import { Injectable } from '@angular/core';
 export class InitializeAppService {
 
   constructor(
-    private migrationService: MigrationService, private sqliteService: SQLiteService) { }
+    private sqliteService: SQLiteService) { }
 
   async initializeApp() {
     await this.sqliteService.initializePlugin().then(async (ret) => {

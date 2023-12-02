@@ -19,6 +19,7 @@ import {
   initial_occasions,
   initial_payment_types,
   initial_receipts,
+  initial_receipts_itmes,
 } from '../util/no-encryption-utils';
 import { ViewChartModalComponent } from '../modals/view-chart-modal/view-chart-modal.component';
 import { DatePipe } from '@angular/common';
@@ -28,6 +29,11 @@ import { SettingRepository } from '../repositories /setting.repository';
 import { PaymentType } from '../models/payment_type';
 import { Occasion } from '../models/occasion';
 import { FilterSheetComponent } from '../modals/filter-sheet/filter-sheet.component';
+import { FileOpener } from '@capacitor-community/file-opener';
+import { Filesystem, FilesystemDirectory } from '@capacitor/filesystem';
+import { Directory } from '@capacitor/filesystem';
+import { Capacitor } from '@capacitor/core';
+import write_blob from 'capacitor-blob-writer';
 @Component({
   selector: 'app-main',
   templateUrl: 'main.page.html',
@@ -74,7 +80,10 @@ export class MainPage {
               .createCheckTablesExists('PaymentTypes', initial_payment_types)
               .then(() => {
                 this.receiptRepository
-                  .createCheckTablesExists('Receipts', initial_receipts)
+                  .createCheckTablesExists(
+                    'Receipts',
+                    initial_receipts + initial_receipts_itmes
+                  )
                   .then(() => {
                     that.getCategories();
                     that.getOccasions();
@@ -526,9 +535,37 @@ export class MainPage {
     // console.log(this.receipts);
   }
 
-  async deleteReceipt(receiptId: number) {
+  async trash() {
     let alert = this.alertController.create({
       message: 'Are you sure you want to permanently delete this receipt?',
+      buttons: [
+        {
+          text: 'No',
+          handler: () => {
+            console.log('Cancel clicked');
+          },
+        },
+        {
+          text: 'Yes',
+          handler: async () => {
+            let that = this;
+            const ids = this.receipts.map((receipt) => receipt.receipt_id);
+            that.receipts = await that.receiptRepository.delete(
+              that.filters,
+              ids
+            );
+            console.log(`databaseService used: receipts:`);
+            console.log(that.receipts);
+          },
+        },
+      ],
+    });
+    await (await alert).present();
+  }
+
+  async deleteReceipt(receiptId: number) {
+    let alert = this.alertController.create({
+      message: 'Are you sure you want to permanently delete this receipts?',
       buttons: [
         {
           text: 'No',
@@ -570,7 +607,7 @@ export class MainPage {
       cssClass: 'fullscreen',
       componentProps: {
         filter: [],
-        receipts: this.receipts,
+        mainPage: this,
       },
     });
     modal.present();
@@ -591,6 +628,7 @@ export class MainPage {
 
     const workbook = new ExcelJS.Workbook();
     const worksheet = workbook.addWorksheet('Receipts');
+    // const img_worksheet = workbook.addWorksheet('Images');
 
     // Define column headers
     const columns = [
@@ -609,7 +647,7 @@ export class MainPage {
     worksheet.columns = columns;
 
     // Add data to the worksheet
-    this.receipts.forEach((receipt) => {
+    this.receipts.forEach((receipt, index) => {
       var date = new Date(receipt.date); // Or the date you'd like converted.
       var isoDateTime = new Date(
         date.getTime() - date.getTimezoneOffset() * 60000
@@ -625,22 +663,108 @@ export class MainPage {
         payment_type_name: receipt.payment_type_name,
         // Add more data properties as needed
       });
-    });
+      // if(receipt.image_filenames.length > 0){
+      //   const img = workbook.addImage(receipt.image_filenames[0]);
 
+      //   img_worksheet.addImage(img, `L3:L3`);
+      //   const imageId = workbook.addImage({
+      //     buffer: fs.readFileSync('dk2.png'),
+      //     base64: `${receipt.image_filenames[0]}`,
+      //     extension: 'jpeg',
+      //   });
+      //   worksheet.addImage(imageId, `A${index+1}:A${index+1}`);
+      // }
+    });
+    const mime =
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    var FileSaver = require('file-saver');
     // Create a blob containing the Excel workbook
-    workbook.xlsx.writeBuffer().then((data: BlobPart) => {
+    workbook.xlsx.writeBuffer().then(async (data: BlobPart) => {
       const blob = new Blob([data], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        type: mime,
+      });
+      const status = await Filesystem.checkPermissions();
+      console.log('Status', status);
+      const state = status.publicStorage;
+      await write_blob({
+        // The 'path' option should be a string describing where to write the file. It
+        // may be specified as an absolute URL (beginning with "file://") or a relative
+        // path, in which case it is assumed to be relative to the 'directory' option.
+
+        path: 'receipts.xlsx',
+
+        // The 'directory' option is used to resolve 'path' to a location on the disk.
+        // It is ignored if the 'path' option begins with "file://".
+
+        directory: Directory.Data,
+
+        // The 'blob' option must be a Blob, which will be written to the file. The file
+        // on disk is overwritten, not appended to.
+
+        blob: blob,
+
+        // Fast mode vastly improves read and write speeds on the web platform. For
+        // files written with 'fast_mode' set to true, Filesystem.readFile will produce
+        // a Blob rather than a Base64-encoded string. The 'fast_mode' option is
+        // ignored on iOS and Android. For backwards compatibility, it defaults to
+        // false.
+
+        fast_mode: true,
+
+        // If the 'recursive' option is 'true', intermediate directories will be created
+        // as required. It defaults to 'false' if not specified.
+
+        recursive: true,
+
+        // If 'write_blob' falls back to its alternative strategy on failure, the
+        // 'on_fallback' function will be called with the underlying error. This can be
+        // useful to diagnose slow writes. It is optional.
+
+        // See the "Fallback mode" section below for a detailed explanation.
+
+        on_fallback(error) {
+          console.error('on_fallback', error);
+          FileSaver.saveAs(blob, 'receipts.xlsx');
+        },
+      });
+
+      Filesystem.getUri({
+        path: 'receipts.xlsx',
+        directory: Directory.Data,
+      }).then(async function ({ uri }) {
+        const url = Capacitor.convertFileSrc(uri);
+
+        // const result = await Filesystem.writeFile({
+        //   path: "filename.txt",
+        //   data: "base64 data",
+        //   directory: FilesystemDirectory.Documents,
+        // });
+        try {
+          await FileOpener.open({ filePath: uri, contentType: mime }).catch(
+            (error) => {
+              console.log(error);
+              FileSaver.saveAs(blob, 'receipts.xlsx');
+            }
+          );
+        } catch (error) {
+          console.log(error);
+          FileSaver.saveAs(blob, 'receipts.xlsx');
+        }
+        // const a = document.createElement('a');
+        // a.href = url;
+        // document.body.appendChild(a);
+        // a.click();
+        // window.URL.revokeObjectURL(url);
       });
 
       // Create a download link and trigger the download
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'receipts.xlsx';
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
+      // const url = window.URL.createObjectURL(blob);
+      // const a = document.createElement('a');
+      // a.href = url;
+      // a.download = 'receipts.xlsx';
+      // document.body.appendChild(a);
+      // a.click();
+      // window.URL.revokeObjectURL(url);
     });
   }
 }

@@ -9,6 +9,7 @@ import { CurrencyPipe, DatePipe } from '@angular/common';
 
 @Injectable()
 export class ReceiptRepository {
+
   public categories = [];
 
   constructor(
@@ -41,7 +42,16 @@ export class ReceiptRepository {
       }
     );
   }
-
+  async delete(filters: any, ids: number[]): Promise<Receipt[] | PromiseLike<Receipt[]>> {
+    await this._databaseService.executeQuery<any>(
+      async (db: SQLiteDBConnection) => {
+        var rows: DBSQLiteValues = await db.query(
+          `DELETE FROM Receipts WHERE receipt_id IN (${ids.join(', ')});`
+        );
+      }
+    );
+    return(this.getReceipts(filters))
+  }
   async getReceipts(filters: any = {}): Promise<Receipt[]> {
     return this._databaseService.executeQuery<any>(
       async (db: SQLiteDBConnection) => {

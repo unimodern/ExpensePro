@@ -1,10 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/"></ion-back-button>
-    </ion-buttons>
-    <ion-title>
-      Receipt list
+    <ion-title size="small" slot="start">
+      Expense Info
     </ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="openCreateReceiptModal()">
@@ -12,6 +9,9 @@
       </ion-button>
       <ion-button (click)="chart()">
         <ion-icon slot="icon-only" name="pie-chart-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="trash()">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
       </ion-button>
       <ion-button fill="{{this.filtered ? 'solid':'default'}}" (click)="openFilterSheet()">
         <ion-icon slot="icon-only" name="filter-circle-outline"></ion-icon>

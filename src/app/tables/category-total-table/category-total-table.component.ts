@@ -22,6 +22,8 @@ import { IonicModule } from '@ionic/angular';
 export class CategoryTotalTableComponent implements OnInit {
   @Input()
   data: any[] = [];
+  @Input()
+  title: string = "";
   displayedColumns: string[] = ['category', 'total'];
   constructor() {}
 

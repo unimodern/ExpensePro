@@ -1,14 +1,20 @@
-<mat-table [dataSource]="data">
+<div class="table-responsive">
 
-  <!-- Define columns -->
-  <ng-container *ngFor="let column of displayedColumns; let i = index" [matColumnDef]="column">
-    <mat-header-cell *matHeaderCellDef>{{ column }}</mat-header-cell>
-    <mat-cell *matCellDef="let element">{{ element[column] }}</mat-cell>
-  </ng-container>
+  <mat-table [dataSource]="data" class="mat-elevation-z8">
 
-  <!-- Header row -->
-  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <!-- Define columns -->
+    <ng-container *ngFor="let column of displayedColumns; let i = index" [matColumnDef]="column">
+      <mat-header-cell class="all-columns" *matHeaderCellDef>{{ column }}</mat-header-cell>
+      <mat-cell class="all-columns" *matCellDef="let element">{{ element[column] }}</mat-cell>
+    </ng-container>
 
-  <!-- Row definitions -->
-  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-</mat-table>
+    <!-- Header row -->
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+
+    <!-- Row definitions -->
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+
+
+  </mat-table>
+
+</div>

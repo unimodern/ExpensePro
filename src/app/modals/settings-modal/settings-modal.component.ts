@@ -25,6 +25,9 @@ export class SettingsModalComponent implements OnInit {
 
   ngOnInit() {}
 
+  cancel() {
+    return this.modalController.dismiss(null, 'cancel');
+  }
 
   // Categories
   async editCategory(category: Category) {

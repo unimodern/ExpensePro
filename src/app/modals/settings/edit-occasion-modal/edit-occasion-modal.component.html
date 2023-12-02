@@ -3,7 +3,8 @@
   <ion-toolbar>
     <ion-title>Edit Occasion</ion-title>
     <ion-buttons slot="end">
-      <ion-button (click)="dismiss()">Close</ion-button>
+      <ion-button color="warning" (click)="dismiss()">Cancel</ion-button>
+      <ion-button color="primary" (click)="saveChanges()">Save</ion-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -16,5 +17,5 @@
 
   <!-- Add more fields for editing other occasion details -->
 
-  <ion-button expand="full" (click)="saveChanges()">Save Changes</ion-button>
+  <ion-button expand="full" (click)="saveChanges()">Save</ion-button>
 </ion-content>
